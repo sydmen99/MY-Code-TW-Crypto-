@@ -5,16 +5,35 @@ This file is a step-by-step guide for Claude Code (or any LLM agent) to install 
 ## Step 1: Clone and Install
 
 ```bash
-git clone https://github.com/tradesdontlie/tradingview-mcp.git ~/tradingview-mcp
-cd ~/tradingview-mcp
+git clone https://github.com/sydmen99/MY-Code-TW-Crypto-.git
+cd MY-Code-TW-Crypto-
+git checkout claude/bahasa-indonesia-9uoc4k
 npm install
 ```
 
-If the user specifies a different install path, use that instead of `~/tradingview-mcp`.
+If the user specifies a different install path, use that instead of the default clone directory.
 
 ## Step 2: Add to MCP Config
 
-Add the server to the user's Claude Code MCP configuration. The config file is at `~/.claude/.mcp.json` (global) or `.mcp.json` (project-level).
+Add the server to the user's Claude Code MCP configuration.
+
+- **Windows**: `%USERPROFILE%\.claude\.mcp.json` (global) or `.mcp.json` (project-level)
+- **Mac/Linux**: `~/.claude/.mcp.json` (global) or `.mcp.json` (project-level)
+
+Windows example (adjust the username and path to where you actually cloned the repo):
+
+```json
+{
+  "mcpServers": {
+    "tradingview": {
+      "command": "node",
+      "args": ["C:\\Users\\<username>\\MY-Code-TW-Crypto-\\src\\server.js"]
+    }
+  }
+}
+```
+
+Mac/Linux example:
 
 ```json
 {
@@ -27,7 +46,7 @@ Add the server to the user's Claude Code MCP configuration. The config file is a
 }
 ```
 
-Replace `<INSTALL_PATH>` with the actual path where the repo was cloned (e.g., `/Users/username/tradingview-mcp`).
+Replace `<INSTALL_PATH>` with the actual path where the repo was cloned (e.g., `/Users/username/MY-Code-TW-Crypto-`).
 
 If the config file already exists and has other servers, merge the `tradingview` entry into the existing `mcpServers` object. Do not overwrite other servers.
 
